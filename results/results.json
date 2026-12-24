@@ -1,0 +1,14 @@
+{
+  "n_sessions": 60,
+  "batch_size": 20,
+  "frac_conv_iter0": 0.317,
+  "hindsight_labels": 71.0,
+  "labels_w1": 25.333,
+  "false_stop_w1": 0.533,
+  "labels_w5": 123.0,
+  "false_stop_w5": 0.117,
+  "excess_w5": 58.667,
+  "conv0_labels_w5": 100.0,
+  "labels_w8": 207.0,
+  "false_stop_w8": 0.0
+}

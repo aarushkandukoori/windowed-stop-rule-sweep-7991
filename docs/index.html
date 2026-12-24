@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Window Length and the Label Floor in a Toy Active Learning Loop</title>
+<style>
+body{font:17px/1.55 Georgia,serif;max-width:760px;margin:2.2rem auto;padding:0 1rem;color:#111}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse}td{border:1px solid #bbb;padding:.25rem .6rem;font:15px ui-monospace,Menlo,monospace}
+img,video{max-width:100%;height:auto}.note{background:#f4f4f4;padding:.7rem 1rem;border-left:4px solid #999}
+a{color:#0b4f9c}footer{margin-top:2.5rem;color:#555;font-size:.9rem}
+</style></head><body>
+<h1>Window Length and the Label Floor in a Toy Active Learning Loop</h1>
+<p>On synthetic active-learning sessions, a sweep of the window length of an entropy-stability stop rule shows the labels it buys, the labels bought after hindsight convergence, and how often it stops too early.</p>
+<p class="note">A small toy illustration on synthetic data. Inspired by Koul et al., Learning When to Stop: A Convergence-Predictor Cascade with Cold-Start Exits for Industrial Active Learning (arXiv:2612.37991).
+It is not a reproduction of that paper and does not use its data or results.</p>
+<h2>What the demo does</h2><p>The demo simulates 60 synthetic active-learning sessions (logistic regression, uncertainty sampling, warm-start label sets of random size). In each one it marks the first iteration from which the model&#x27;s decisions agree with the end-of-budget model (a hindsight label, using the toy&#x27;s own reference and threshold). Then it sweeps the window length W of a simple entropy-stability stop rule from 1 to 8. For each W it reports the mean labels bought, the labels bought after hindsight convergence, the labels spent on sessions already converged at iteration 0, and the fraction of sessions stopped while still disagreeing with the reference. It shows only what this toy setup does.</p>
+<h2>What it showed (synthetic data, one toy setup)</h2>
+<table><tr><td>Number of simulated sessions</td><td>60</td></tr><tr><td>Labels bought per iteration (batch size)</td><td>20</td></tr><tr><td>Fraction converged at iteration 0 (hindsight)</td><td>0.317</td></tr><tr><td>Mean labels to hindsight earliest safe stop (labels)</td><td>71.0</td></tr><tr><td>Mean labels bought, window W=1 (labels)</td><td>25.333</td></tr><tr><td>Fraction stopped too early, window W=1</td><td>0.533</td></tr><tr><td>Mean labels bought, window W=5 (labels)</td><td>123.0</td></tr><tr><td>Fraction stopped too early, window W=5</td><td>0.117</td></tr><tr><td>Labels bought after convergence, W=5 (labels)</td><td>58.667</td></tr><tr><td>Labels for sessions converged at start, W=5</td><td>100.0</td></tr><tr><td>Mean labels bought, window W=8 (labels)</td><td>207.0</td></tr><tr><td>Fraction stopped too early, window W=8</td><td>0.0</td></tr></table>
+<ul><li>In this toy run of 60 synthetic sessions, a fraction of 0.32 had already converged at iteration 0 by the hindsight label, and the mean labels to the hindsight earliest safe stop was 71.0.</li><li>Sessions already converged at iteration 0 still paid a label floor that grew with the window, from 20.0 labels at W=1 to 160.0 labels at W=8, which matches the batch of 20 times W.</li><li>The shortest window bought the fewest labels (25.3 at W=1) but stopped 0.53 of sessions while they still disagreed with the reference.</li><li>At W=5 the rule bought 123.0 labels on average, 58.7 of them after hindsight convergence, and the false stop fraction fell to 0.12.</li><li>At W=8 no session stopped too early (false stop 0.00), but mean labels rose to 207.0, with 136.0 bought after hindsight convergence.</li></ul>
+<p><img src="figure.png" alt="Figure from the demo run (synthetic data)"></p>
+
+<h2>Limits</h2><ul><li>This is one toy run of 60 sessions on synthetic data the code generates, using logistic regression and uncertainty sampling only, so the numbers may shift with other seeds or settings.</li><li>The hindsight convergence label uses the toy&#x27;s own reference model and threshold, so convergence and false stops are defined only within this setup.</li><li>It does not use the paper&#x27;s data or setup and is not a test of the paper&#x27;s method. It only illustrates the idea in a simplified form.</li></ul>
+<h2>A small project we could try</h2>
+<p><strong>How Sensitive Are Hindsight Convergence Labels to Their Definition</strong>. When convergence labels for an active-learning session are made in hindsight, how much do the share of sessions called converged at iteration 0 and the count of unsafe stops move with the choice of reference model and agreement threshold?</p>
+<ol><li>Week 1: extend the toy so hindsight labels can use several reference models and agreement thresholds.</li><li>Week 2: measure how iteration 0 convergence rates and unsafe stop counts shift across those choices.</li><li>Week 3: add stressors such as label noise, class imbalance and warm-start labels from a shifted source.</li><li>Week 4: write a short note with sweep figures and list which settings change conclusions most.</li></ol>
+<p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
+<h2>Code</h2><p><a href="https://github.com/aarushkandukoori/windowed-stop-rule-sweep-7991">https://github.com/aarushkandukoori/windowed-stop-rule-sweep-7991</a> (MIT license). Run it with
+<code>python3 src/run_demo.py</code>.</p>
+<footer>Made by Aarush Kandukoori, Carnegie Mellon University. Contact: akanduko@andrew.cmu.edu</footer>
+</body></html>
